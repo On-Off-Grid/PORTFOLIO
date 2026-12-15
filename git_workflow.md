@@ -29,10 +29,23 @@ PORTFOLIO/ (Main Git Repository -> git@github.com:On-Off-Grid/PORTFOLIO.git)
 │       └── philosophers/                  -> git@github.com:On-Off-Grid/Dining_Philosophers.git
 └── 🤖 Vibe_coded/                          (AI-assisted projects — each a STANDALONE repo,
     │                                       git-ignored by the umbrella; no submodule pointers)
-    ├── IgranSense_MVP/                    -> git@github.com:On-Off-Grid/IgranSense_MVP.git
-    ├── harness/                           -> git@github.com:On-Off-Grid/harness.git
-    └── Ult_harness/                       -> git@github.com:On-Off-Grid/Ult_harness.git
+    └── IgranSense_MVP/                    -> git@github.com:On-Off-Grid/IgranSense_MVP.git
+        (harness and Ult_harness are NOT currently public — their GitHub repos 404,
+         so their portfolio cards were removed Dec 2026. Re-add the cards if the repos
+         are published again.)
 ```
+
+### Hosting map (two separate deploys)
+
+The umbrella produces two independently hosted sites — don't confuse them:
+
+| What | Source | Host | URL | Deploy trigger |
+| :--- | :--- | :--- | :--- | :--- |
+| **Portfolio site** | `site/` in this umbrella | GitHub Pages (`souhail-portfolio` repo) | https://on-off-grid.github.io/souhail-portfolio/ | **manual** `git subtree push` (see §2, step 4) |
+| **Blog** | `From_scratch/Patterns-in-code-and-culture` submodule | Cloudflare Pages | https://patterns-in-code-and-culture.pages.dev | **automatic** on push to the blog's `main` |
+
+Full blog-maintenance steps (authoring, pillars, build, deploy) live in the blog's
+[WORKFLOW.md](From_scratch/Patterns-in-code-and-culture/WORKFLOW.md).
 
 ---
 
@@ -60,7 +73,7 @@ If you modify code inside `CPPS`:
 #### Step 1: Commit & Push inside the Submodule
 ```bash
 # 1. Move into the submodule directory
-cd /home/souhail/Desktop/Desktop/PORTFOLIO/From_scratch/CPPS
+cd ~/Desktop/PORTFOLIO/From_scratch/CPPS
 
 # 2. Ensure you are on a branch (e.g. main), NOT in a detached HEAD
 git checkout main
@@ -74,7 +87,7 @@ git push origin main
 #### Step 2: Update the Umbrella `PORTFOLIO` Pointer
 ```bash
 # 1. Return to the root PORTFOLIO directory
-cd /home/souhail/Desktop/Desktop/PORTFOLIO
+cd ~/Desktop/PORTFOLIO
 
 # 2. Check root status (git will report: modified: CPPS (new commits))
 git status
@@ -95,7 +108,7 @@ you complete **all four steps**. Run them in this order, every time:
 
 ```bash
 # ── 0. Pre-check: be on a branch, never a detached HEAD ─────────────────────
-cd /home/souhail/Desktop/Desktop/PORTFOLIO/From_scratch/<submodule>
+cd ~/Desktop/PORTFOLIO/From_scratch/<submodule>
 git status -sb                    # must show "## main...origin/main", not "HEAD detached"
 git checkout main                 # if detached: git checkout main
 
@@ -105,7 +118,7 @@ git commit -m "feat(<submodule>): describe the change"
 git push origin main              # push must succeed BEFORE step 2
 
 # ── 2. Umbrella: advance the commit pointer ─────────────────────────────────
-cd /home/souhail/Desktop/Desktop/PORTFOLIO
+cd ~/Desktop/PORTFOLIO
 git status                        # expect: modified: From_scratch/<submodule> (new commits)
 git add From_scratch/<submodule>
 git commit -m "chore: bump <submodule> pointer to <short-sha>"
@@ -130,7 +143,7 @@ publish ritual:
 ```bash
 # Link audit first (every external URL must return 200)
 # then publish:
-cd /home/souhail/Desktop/Desktop/PORTFOLIO
+cd ~/Desktop/PORTFOLIO
 git subtree push --prefix site git@github.com:On-Off-Grid/souhail-portfolio.git main
 # Verify: https://on-off-grid.github.io/souhail-portfolio/ serves the change
 ```
@@ -192,7 +205,7 @@ git checkout main
 **Symptom**: `git status` in `PORTFOLIO` shows `modified: <submodule> (new commits)` or `modified: <submodule> (untracked content)`.
 
 **Sanity Check & Unification Command**:
-Run this command from `/home/souhail/Desktop/Desktop/PORTFOLIO` to inspect and unify all submodules at once:
+Run this command from `~/Desktop/PORTFOLIO` to inspect and unify all submodules at once:
 
 ```bash
 # Check status of root + all submodules
@@ -227,7 +240,7 @@ git push git@github.com:On-Off-Grid/shared_irc.git HEAD:refs/heads/backup/umbrel
 git ls-remote git@github.com:On-Off-Grid/shared_irc.git "refs/heads/backup/*"   # confirm
 
 # ── 1. Remove the old submodule (unregister + delete working tree) ──────────
-cd /home/souhail/Desktop/Desktop/PORTFOLIO
+cd ~/Desktop/PORTFOLIO
 git submodule deinit -f From_scratch/my_irc
 git rm -f From_scratch/my_irc
 rm -rf .git/modules/my_irc            # clear the migrated gitdir leftover
@@ -262,6 +275,8 @@ republished (sync ritual, step 4).
 | **Un-stick detached HEAD in a submodule** | `cd <submodule> && git checkout main` |
 | **Stage updated submodule pointer in root** | `cd PORTFOLIO && git add <submodule_name>` |
 | **After ANY submodule change (full sync ritual)** | ① `cd <submodule> && git push origin main` → ② `cd PORTFOLIO && git add <submodule> && git commit -m "chore: bump <submodule> pointer" && git push` → ③ `git submodule status` (clean) |
-| **Republish the site after site-facing changes** | `git subtree push --prefix site git@github.com:On-Off-Grid/souhail-portfolio.git main` |
+| **Republish the portfolio site after site-facing changes** | `git subtree push --prefix site git@github.com:On-Off-Grid/souhail-portfolio.git main` |
+| **Publish a new blog post** | See the blog's [WORKFLOW.md](From_scratch/Patterns-in-code-and-culture/WORKFLOW.md) §1: add Markdown → `python3 scripts/build_blog.py` → PR → merge (Cloudflare auto-deploys) → bump umbrella pointer |
+| **Deploy the blog** | Automatic: merge to the blog's `main` → Cloudflare Pages rebuilds `patterns-in-code-and-culture.pages.dev` |
 | **Back up a submodule's local-only history** | `cd <submodule> && git push <own-repo-url> HEAD:refs/heads/backup/<name>-$(git rev-parse --short HEAD)` |
 | **Re-point a submodule to a new remote** | See **Issue E**: backup → `git submodule deinit -f <path>` → `git rm -f <path>` → `git submodule add <new-url> <path>` |
