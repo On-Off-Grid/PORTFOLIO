@@ -3,6 +3,11 @@
 > This calendar tracks my progress across systems, networking, IoT, and security,
 > with the blog **“Patterns in Code and Culture”** as a lightweight logbook.[memory:19][memory:20]
 
+> **Direction update (2026-12):** future work has shifted toward low-level C,
+> x86-64 assembly, reverse engineering and malware/binary-exploitation (RCE)
+> study — following Pico's *Heavy Wizardry 101* — rather than the IoT / NetToolkit /
+> recon-CLI track in Months 2–3 below, which remained planning and was not built.
+
 ---
 
 ## Month 0 — Blog & Infra Base (Weeks 1–4)
