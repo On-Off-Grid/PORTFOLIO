@@ -139,7 +139,7 @@ function initMobileMenu() {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth >= 900 && menu.classList.contains("is-open")) setOpen(false);
+    if (window.innerWidth >= 1100 && menu.classList.contains("is-open")) setOpen(false);
   });
 }
 
