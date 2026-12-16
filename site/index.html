@@ -17,9 +17,8 @@
       }
       document.documentElement.dataset.theme = theme;
 
-      /* Language: resolve EN/FR ( ?lang= -> localStorage -> browser -> en )
-         and set lang + data-lang before first paint; i18n.js swaps the
-         strings at end of body, before GSAP initializes. */
+      /* Language: ?lang= -> localStorage -> browser -> en, set before first paint;
+         i18n.js swaps the strings at end of body, before GSAP initializes. */
       var lang = null;
       try { lang = new URLSearchParams(location.search).get("lang"); } catch (e) { }
       try { lang = lang || localStorage.getItem("lang"); } catch (e) { }
@@ -32,21 +31,21 @@
     })();
   </script>
 
-  <title>Souhail Ouichou — Systems Learner &amp; Software Builder</title>
+  <title>Souhail Ouichou — Systems & Security Engineer</title>
   <meta name="description"
-    content="Portfolio of Souhail Ouichou, a Morocco-based software builder exploring C, C++, Linux systems, networking, embedded IoT, security tooling, and LLM-agent orchestration.">
+    content="Portfolio of Souhail Ouichou, a Morocco-based systems-oriented developer exploring low-level programming, C and assembly, reverse engineering, and the security boundaries between software and hardware.">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Souhail Ouichou — Systems Learner & Software Builder">
+  <meta property="og:title" content="Souhail Ouichou — Systems & Security Engineer">
   <meta property="og:description"
-    content="Portfolio of Souhail Ouichou, a Morocco-based software builder exploring C, C++, Linux systems, networking, embedded IoT, security tooling, and LLM-agent orchestration.">
+    content="Systems-oriented developer exploring computers from the inside out: C, assembly, reverse engineering, and embedded & hardware security.">
   <meta property="og:image"
     content="https://on-off-grid.github.io/souhail-portfolio/images/souhail.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Souhail Ouichou — Systems Learner & Software Builder">
+  <meta name="twitter:title" content="Souhail Ouichou — Systems & Security Engineer">
   <meta name="twitter:description"
-    content="Portfolio of Souhail Ouichou, a Morocco-based software builder exploring C, C++, Linux systems, networking, embedded IoT, security tooling, and LLM-agent orchestration.">
-  <meta name="theme-color" content="#080808">
+    content="Systems-oriented developer exploring computers from the inside out: C, assembly, reverse engineering, and embedded & hardware security.">
+  <meta name="theme-color" content="#0a0a0a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +54,7 @@
     rel="stylesheet">
 
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C8FF32'/%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C8FF32'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -63,8 +62,8 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Souhail Ouichou",
-    "description": "Software builder and systems learner.",
-    "knowsAbout": ["C", "C++", "Linux", "Systems programming", "Networking", "Docker", "LLM agents", "Security automation", "Embedded systems", "IoT"],
+    "description": "Systems-oriented developer exploring computers from the inside out.",
+    "knowsAbout": ["C", "C++", "Assembly", "Computer architecture", "Operating systems", "Reverse engineering", "Linux", "Networking", "Embedded systems", "Hardware security"],
     "image": "https://on-off-grid.github.io/souhail-portfolio/images/souhail.png",
     "address": {
       "@type": "PostalAddress",
@@ -93,19 +92,21 @@
     <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="Souhail Ouichou — home" data-i18n-aria="logo.aria">SOUHAIL<span>.</span></a>
 
-      <p class="nav__status" data-i18n-html="nav.status"><span class="nav__pulse" aria-hidden="true"></span>Available for opportunities</p>
+      <p class="nav__status" data-i18n-html="nav.status"><span class="nav__pulse" aria-hidden="true"></span>Open to internships</p>
 
       <nav class="nav__links" aria-label="Primary" data-i18n-aria="nav.primary">
-        <a href="#projects" data-i18n-html="nav.work"><span>01</span>Work</a>
-        <a href="#about" data-i18n-html="nav.about"><span>02</span>About</a>
-        <a href="#journey" data-i18n-html="nav.path"><span>03</span>Path</a>
-        <a href="#work" data-i18n-html="nav.exp"><span>04</span>Experience</a>
-        <a href="#contact" data-i18n-html="nav.contact"><span>05</span>Contact</a>
+        <a href="#focus" data-i18n-html="nav.focus"><span>01</span>Focus</a>
+        <a href="#work" data-i18n-html="nav.work"><span>02</span>Work</a>
+        <a href="#research" data-i18n-html="nav.research"><span>03</span>Research</a>
+        <a href="#journey" data-i18n-html="nav.journey"><span>04</span>Journey</a>
+        <a href="#foundation" data-i18n-html="nav.foundation"><span>05</span>Foundation</a>
+        <a href="#contact" data-i18n-html="nav.contact"><span>06</span>Contact</a>
       </nav>
 
       <button class="nav__theme" id="themeToggle" type="button" aria-label="Switch to light theme"
         title="Toggle light / dark" data-i18n-title="theme.title">
-        <i data-lucide="sun"></i><i data-lucide="moon"></i>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
 
       <button class="nav__lang mono" id="langToggle" type="button" aria-label="Switch to French"
@@ -123,18 +124,19 @@
     <div class="menu__top">
       <span class="nav__logo">SOUHAIL<span>.</span></span>
       <button class="menu__close" id="menuClose" type="button" aria-label="Close menu" data-i18n-aria="menu.close">
-        <i data-lucide="x"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <nav class="menu__links" aria-label="Mobile" data-i18n-aria="nav.mobile">
-      <a href="#projects" data-i18n-html="nav.work"><span>01</span>Work</a>
-      <a href="#about" data-i18n-html="nav.about"><span>02</span>About</a>
-      <a href="#journey" data-i18n-html="nav.path"><span>03</span>Path</a>
-      <a href="#work" data-i18n-html="nav.exp"><span>04</span>Experience</a>
-      <a href="#contact" data-i18n-html="nav.contact"><span>05</span>Contact</a>
+      <a href="#focus" data-i18n-html="nav.focus"><span>01</span>Focus</a>
+      <a href="#work" data-i18n-html="nav.work"><span>02</span>Work</a>
+      <a href="#research" data-i18n-html="nav.research"><span>03</span>Research</a>
+      <a href="#journey" data-i18n-html="nav.journey"><span>04</span>Journey</a>
+      <a href="#foundation" data-i18n-html="nav.foundation"><span>05</span>Foundation</a>
+      <a href="#contact" data-i18n-html="nav.contact"><span>06</span>Contact</a>
     </nav>
     <div class="menu__foot">
-      <p class="nav__status" data-i18n-html="nav.status"><span class="nav__pulse" aria-hidden="true"></span>Available for opportunities</p>
+      <p class="nav__status" data-i18n-html="nav.status"><span class="nav__pulse" aria-hidden="true"></span>Open to internships</p>
       <p class="mono muted" data-i18n="footer.location">Salé, Morocco</p>
     </div>
   </div>
@@ -144,655 +146,345 @@
     <!-- HERO -->
     <section class="hero" aria-label="Introduction">
       <div class="container hero__grid">
-
         <div class="hero__left">
-          <p class="hero__eyebrow mono" data-i18n-html="hero.eyebrow">C &amp; C++ <span>·</span> Systems <span>·</span> Networks <span>·</span> Agents</p>
+          <p class="hero__eyebrow mono" data-i18n-html="hero.meta">Salé, Morocco <span>·</span> Systems &amp; security <span>·</span> C → ASM → RE</p>
 
           <h1 class="hero__title">
-            <span class="line"><span data-i18n="hero.l1">Learning</span></span>
-            <span class="line"><span data-i18n="hero.l2">systems</span></span>
-            <span class="line"><span data-i18n="hero.l3">from the</span></span>
-            <span class="line"><span data-i18n-html="hero.l4">bottom up<span class="accent">.</span></span></span>
+            <span class="line"><span data-i18n="hero.l1">Understanding</span></span>
+            <span class="line"><span data-i18n="hero.l2">systems from</span></span>
+            <span class="line"><span data-i18n-html="hero.l3">the <span class="lo">inside out.</span></span></span>
           </h1>
 
           <span class="hero__accent-line" aria-hidden="true"></span>
 
           <p class="hero__lede" data-i18n="hero.lede">
-            I'm Souhail, a Morocco-based software builder. I learned the
-            foundations through C, C++, Linux, processes, sockets and
-            containers; now I'm extending that base into embedded systems,
-            security tooling and LLM-agent harnesses. This is a record of
-            what I have built, what I understand, and what I am still trying
-            to understand.
+            I explore low-level programming, reverse engineering, and the
+            security boundaries between software and hardware — building up
+            from C and assembly toward operating systems, vulnerability
+            research, and embedded devices.
           </p>
 
           <div class="hero__actions">
-            <a class="btn btn--primary magnetic" href="#projects" data-cursor="hide">
-              <span data-i18n="hero.cta">View my work</span>
-              <i data-lucide="arrow-down"></i>
+            <a class="btn btn--primary magnetic" href="#work" data-cursor="hide">
+              <span data-i18n="hero.cta">View selected work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
             <a class="btn btn--ghost magnetic" href="https://github.com/On-Off-Grid" target="_blank"
               rel="noopener noreferrer" data-cursor="hide" aria-label="View Souhail Ouichou's GitHub profile" data-i18n-aria="github.aria">
               GitHub
-              <i data-lucide="arrow-up-right"></i>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </a>
           </div>
         </div>
 
         <div class="hero__right">
-          <figure class="portrait">
-            <div class="portrait__frame">
-              <img class="portrait__img" src="images/souhail.png"
-                onerror="this.onerror=null;this.src='https://media.licdn.com/dms/image/v2/D4E03AQF3LZdBgncVXw/profile-displayphoto-crop_800_800/B4EZ55xFwDGwAI-/0/1780159373576?e=1793232000&v=beta&t=HReaJWiPS9II_ECBcX4tzELxAVUlC7t8yv-WdLaDuYo';"
-                alt="Portrait of Souhail Ouichou wearing a cap and glasses" data-i18n-alt="portrait.alt" width="800" height="800" fetchpriority="high"
-                decoding="async">
-              <span class="portrait__scan" aria-hidden="true"></span>
+          <aside class="panel" aria-label="Current status">
+            <div class="panel__bar">
+              <span data-i18n="panel.bar">// current focus</span><b data-i18n="panel.active">active</b>
             </div>
-
-            <figcaption class="portrait__caption mono">Souhail Ouichou <span>/ 2026</span></figcaption>
-          </figure>
+            <div class="panel__body">
+              <div class="panel__row"><span data-i18n="panel.primary">Primary track</span><b>C · ASM · OS</b></div>
+              <div class="panel__row"><span data-i18n="panel.studying">Studying now</span><b>x86-64 · RE</b></div>
+              <div class="panel__row"><span data-i18n="panel.longterm">Long-term</span><b data-i18n="panel.longtermVal">Embedded · HW</b></div>
+              <div class="panel__row"><span data-i18n="panel.side">Side work</span><b data-i18n="panel.sideVal">Agent bug-bounty</b></div>
+              <div class="panel__row"><span data-i18n="panel.built">Built by hand</span><b data-i18n="panel.builtVal">8 projects</b></div>
+            </div>
+          </aside>
         </div>
-
       </div>
 
       <div class="container hero__scroll">
         <span class="mono" data-i18n="hero.scroll">Scroll to explore</span>
-        <span class="hero__arrow" aria-hidden="true"><i data-lucide="arrow-down"></i></span>
+        <span class="hero__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
       </div>
     </section>
 
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span data-i18n-html="marquee.words">C <em>·</em> C++ <em>·</em> Linux <em>·</em> Processes <em>·</em> Threads <em>·</em> Networking
-          <em>·</em> Embedded Systems <em>·</em> Security Tooling <em>·</em> LLM Agents <em>·</em> IoT <em>·</em> </span>
-        <span data-i18n-html="marquee.words">C <em>·</em> C++ <em>·</em> Linux <em>·</em> Processes <em>·</em> Threads <em>·</em> Networking
-          <em>·</em> Embedded Systems <em>·</em> Security Tooling <em>·</em> LLM Agents <em>·</em> IoT <em>·</em> </span>
+        <span data-i18n-html="marquee.words">C <em>·</em> Assembly <em>·</em> Linux <em>·</em> Operating Systems <em>·</em> Reverse Engineering <em>·</em> Networking <em>·</em> Embedded Systems <em>·</em> Firmware <em>·</em> Hardware Security <em>·</em> </span>
+        <span data-i18n-html="marquee.words">C <em>·</em> Assembly <em>·</em> Linux <em>·</em> Operating Systems <em>·</em> Reverse Engineering <em>·</em> Networking <em>·</em> Embedded Systems <em>·</em> Firmware <em>·</em> Hardware Security <em>·</em> </span>
       </div>
     </div>
 
-    <!-- PROFILE STATEMENT -->
-    <section class="statement section" aria-labelledby="statement-title">
+    <!-- 01 · CURRENT FOCUS -->
+    <section class="section focus" id="focus" aria-labelledby="focus-title">
       <div class="container">
-        <p class="label mono" data-reveal data-i18n="statement.label">01 — Profile</p>
-        <h2 class="statement__title" id="statement-title" data-reveal data-i18n-html="statement.title">
-          I came to software through<br>
-          construction sites, store<br>
-          operations and unfinished paths—<br>
-          not a straight career ladder.
-        </h2>
-        <p class="statement__note mono" data-reveal data-i18n-html="statement.note">
-          Those environments taught me to <span>coordinate people</span>,
-          <span>inspect failures</span> and <span>adapt under pressure</span>.
-        </p>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="container split">
-        <div class="split__aside">
-          <p class="label mono" data-reveal data-i18n="about.label">About me</p>
-          <h2 class="sr-only" id="about-title" data-i18n="about.label">About me</h2>
-        </div>
-
-        <div class="split__body">
-          <p class="about__lead" data-reveal data-i18n="about.lead">
-            I'm Souhail Ouichou, based in Morocco. Before software, I worked
-            in construction and retail operations, where plans met delays,
-            limited resources and real people.
-          </p>
-          <p data-reveal data-i18n="about.p2">
-            That background still shapes how I build: inspect the system,
-            find the constraint, communicate clearly, and make the next
-            useful thing work. My technical base is modest but real: C, C++,
-            Linux, processes, threads, sockets and Docker.
-          </p>
-          <p data-reveal data-i18n="about.p3">
-            More recently, I've been exploring LLM agents, orchestration and
-            security automation — sometimes writing the implementation
-            myself, sometimes directing agents through specifications,
-            tests and review.
-          </p>
-          <p data-reveal data-i18n="about.p4">
-            I left 1337 without completing the cursus. The experience still
-            gave me difficult projects and a stronger preference for honest
-            work over borrowed appearances. I'm now consolidating those
-            foundations, building independently, and looking for an
-            internship where curiosity, accountability and visible learning
-            matter.
-          </p>
+        <p class="label mono" data-reveal data-i18n="focus.label">01 — Current focus</p>
+        <h2 class="section__title" id="focus-title" data-reveal data-i18n-html="focus.title">Where my attention is<br><span class="accent">right now.</span></h2>
+        <div class="focus__grid">
+          <article class="fcard" data-reveal>
+            <p class="fcard__n mono">01</p>
+            <h3 data-i18n="focus.c1.h">Low-level &amp; assembly</h3>
+            <p data-i18n="focus.c1.p">The C/ASM boundary, calling conventions, the stack and memory layout — reading what the compiler actually emits (Heavy Wizardry 101).</p>
+          </article>
+          <article class="fcard" data-reveal>
+            <p class="fcard__n mono">02</p>
+            <h3 data-i18n="focus.c2.h">Reverse engineering</h3>
+            <p data-i18n="focus.c2.p">Disassembly, static and dynamic analysis, and the fundamentals of exploitation — study and labs, on code I own or am authorized to test.</p>
+          </article>
+          <article class="fcard" data-reveal>
+            <p class="fcard__n mono">03</p>
+            <h3 data-i18n="focus.c3.h">Systems &amp; networking</h3>
+            <p data-i18n="focus.c3.p">Consolidating sockets, IPC, the network stack and containerized services into a dependable base to build on.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================================================================
-         SELECTED WORK / PROJECTS
-         Two authorship groups: "Built by hand" (own implementation) and
-         "Built with agents" (framing/architecture/review mine, agents
-         produced substantial implementation code).
-         Each card: number · domain label · name · description · tags · link
-         Featured cards additionally carry a "Featured" label and one
-         evidence line verified against repository content.
-         Cards animate in via the generic [data-reveal] handler in script.js
-         ================================================================== -->
-    <section class="projects section" id="projects" aria-labelledby="projects-title">
+    <!-- 02 · SELECTED WORK -->
+    <section class="section work" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section__head">
-          <p class="label mono" data-reveal data-i18n="projects.label">02 — Selected Work</p>
-          <h2 class="section__title" id="projects-title" data-reveal data-i18n-html="projects.title">
-            Things I've<br>built — by hand,<br>and <span class="accent">with agents.</span>
-          </h2>
+          <p class="label mono" data-reveal data-i18n="work.label">02 — Selected work</p>
+          <h2 class="section__title" id="work-title" data-reveal data-i18n-html="work.title">Built by hand —<br><span class="accent">systems first.</span></h2>
         </div>
 
-        <div class="projects__group">
-          <h3 class="label mono" data-reveal data-i18n="projects.byHand">Built by hand</h3>
-          <p class="projects__note" data-reveal data-i18n="projects.byHandNote">
-            Curriculum and personal projects where I wrote and debugged the
-            implementation directly.
-          </p>
-          <p class="projects__context" data-reveal data-i18n="projects.byHandContext">
-            Most of these were implemented during the 42/1337 curriculum
-            under C99, C++98 and restricted-library constraints.
-          </p>
-          <div class="projects__grid">
-
-            <!-- 01 · minishell — see From_scratch/readmes/minishell_README.md -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__badge">
-                  <span class="project__num mono">01</span>
-                  <span class="project__featured mono" data-i18n="card.featured">Featured</span>
-                </span>
-                <span class="project__domain mono" data-i18n="dom.systems">Systems / C</span>
-              </div>
-              <h4 class="project__name">minishell</h4>
-              <p class="project__desc" data-i18n="card.desc.minishell">
-                A POSIX-style command interpreter written in C, with
-                tokenization, expansion, pipelines, redirections, heredocs,
-                built-ins and interactive signal handling modeled on Bash.
-              </p>
-              <p class="project__evidence" data-i18n-html="card.ev.minishell"><span>Owned:</span> lexer, expansion,
-                process execution and signal-state handling.</p>
-              <ul class="tags">
-                <li>C</li>
-                <li>POSIX</li>
-                <li>fork / execve</li>
-                <li>pipes</li>
-                <li>signals</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/minishell"
-                target="_blank" rel="noopener noreferrer" aria-label="View minishell on GitHub" data-i18n-aria="aria.minishell">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
+        <!-- Two prominent low-level case studies, each with a genuine architecture sketch -->
+        <div class="cases">
+          <article class="casecard" data-reveal>
+            <div class="casecard__fig">
+              <svg viewBox="0 0 320 96" role="img" aria-label="minishell pipeline: input, lexer, parser, expansion, then an executor that forks and calls execve.">
+                <defs><marker id="m1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0l5 3-5 3z" fill="var(--accent)"/></marker></defs>
+                <g fill="none" stroke="var(--line-strong)"><rect x="4" y="34" width="44" height="28" rx="5"/><rect x="64" y="34" width="44" height="28" rx="5"/><rect x="124" y="34" width="50" height="28" rx="5"/><rect x="190" y="34" width="54" height="28" rx="5"/><rect x="262" y="22" width="52" height="52" rx="5"/></g>
+                <g fill="var(--text)" font-family="DM Mono, monospace" font-size="8"><text x="13" y="51">input</text><text x="74" y="51">lexer</text><text x="134" y="51">parse</text><text x="200" y="51">expand</text><text x="275" y="42">exec</text></g>
+                <text x="270" y="58" fill="var(--muted)" font-family="DM Mono, monospace" font-size="6.5">fork/exec</text>
+                <g stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m1)"><line x1="48" y1="48" x2="62" y2="48"/><line x1="108" y1="48" x2="122" y2="48"/><line x1="174" y1="48" x2="188" y2="48"/><line x1="244" y1="48" x2="260" y2="48"/></g>
+              </svg>
+            </div>
+            <div class="casecard__b">
+              <div class="casecard__top"><span class="bd" data-i18n="card.caseBadge">Case study</span><span>Systems / C</span></div>
+              <h3 class="casecard__name">minishell</h3>
+              <p data-i18n="work.minishell.desc">A POSIX command interpreter: tokenization, expansion, pipelines, redirections, heredocs and interactive signal handling modeled on Bash.</p>
+              <p class="casecard__ev" data-i18n-html="work.minishell.ev"><b>Owned:</b> lexer, expansion, process execution and signal-state handling.</p>
+              <a class="casecard__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/minishell" target="_blank" rel="noopener noreferrer" aria-label="View minishell on GitHub">
+                <span data-i18n="card.viewGithub">View on GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
-            </article>
+            </div>
+          </article>
 
-            <!-- 02 · philosophers — see From_scratch/readmes/philosophers_README.md -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__num mono">02</span>
-                <span class="project__domain mono" data-i18n="dom.concurrency">Concurrency / C</span>
-              </div>
-              <h4 class="project__name">philosophers</h4>
-              <p class="project__desc" data-i18n="card.desc.philosophers">
-                A Dining Philosophers simulation using POSIX threads,
-                ordered mutex acquisition and a dedicated observer for
-                timing and termination.
-              </p>
-              <ul class="tags">
-                <li>C</li>
-                <li>pthreads</li>
-                <li>mutexes</li>
-                <li>synchronization</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/Dining_Philosophers" target="_blank"
-                rel="noopener noreferrer" aria-label="View philosophers on GitHub" data-i18n-aria="aria.philosophers">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
+          <article class="casecard" data-reveal>
+            <div class="casecard__fig">
+              <svg viewBox="0 0 320 96" role="img" aria-label="my_irc event loop: multiple clients feed a single poll loop, then command dispatch, then channels.">
+                <defs><marker id="m2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0l5 3-5 3z" fill="var(--accent)"/></marker></defs>
+                <g fill="none" stroke="var(--line-strong)"><rect x="4" y="12" width="42" height="16" rx="4"/><rect x="4" y="40" width="42" height="16" rx="4"/><rect x="4" y="68" width="42" height="16" rx="4"/><rect x="102" y="34" width="58" height="28" rx="5"/><rect x="182" y="34" width="58" height="28" rx="5"/><rect x="260" y="34" width="54" height="28" rx="5"/></g>
+                <g fill="var(--muted)" font-family="DM Mono, monospace" font-size="7"><text x="12" y="23">client</text><text x="12" y="51">client</text><text x="12" y="79">client</text></g>
+                <g fill="var(--text)" font-family="DM Mono, monospace" font-size="8.5"><text x="116" y="51">poll()</text><text x="190" y="51">dispatch</text><text x="270" y="51">channels</text></g>
+                <g stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m2)"><line x1="46" y1="20" x2="100" y2="44"/><line x1="46" y1="48" x2="100" y2="48"/><line x1="46" y1="76" x2="100" y2="52"/><line x1="160" y1="48" x2="180" y2="48"/><line x1="240" y1="48" x2="258" y2="48"/></g>
+              </svg>
+            </div>
+            <div class="casecard__b">
+              <div class="casecard__top"><span class="bd" data-i18n="card.caseBadge">Case study</span><span>Networking / C++</span></div>
+              <h3 class="casecard__name">my_irc</h3>
+              <p data-i18n="work.myirc.desc">A multi-client IRC server in C++98 around non-blocking sockets and a single poll() loop, with per-client buffering, command dispatch and channels.</p>
+              <p class="casecard__ev" data-i18n-html="work.myirc.ev"><b>Hard part:</b> partial TCP reads — never treating one recv() as a message boundary.</p>
+              <a class="casecard__link" href="https://github.com/On-Off-Grid/shared_irc" target="_blank" rel="noopener noreferrer" aria-label="View my_irc on GitHub">
+                <span data-i18n="card.viewGithub">View on GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
-            </article>
-
-            <!-- 03 · minitalk — see From_scratch/readmes/minitalk_README.md -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__num mono">03</span>
-                <span class="project__domain mono">IPC / C</span>
-              </div>
-              <h4 class="project__name">minitalk</h4>
-              <p class="project__desc" data-i18n="card.desc.minitalk">
-                An inter-process communication program that sends strings bit
-                by bit through UNIX signals, using acknowledgements to
-                coordinate delivery.
-              </p>
-              <ul class="tags">
-                <li>C</li>
-                <li>SIGUSR1 / SIGUSR2</li>
-                <li>IPC</li>
-                <li>bitwise</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/minitalk"
-                target="_blank" rel="noopener noreferrer" aria-label="View minitalk on GitHub" data-i18n-aria="aria.minitalk">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
-              </a>
-            </article>
-
-            <!-- 04 · my_irc — source folder is a submodule re-homed to the
-                 original repo On-Off-Grid/shared_irc; card links it directly -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__badge">
-                  <span class="project__num mono">04</span>
-                  <span class="project__featured mono" data-i18n="card.featured">Featured</span>
-                </span>
-                <span class="project__domain mono" data-i18n="dom.networking">Networking / C++</span>
-              </div>
-              <h4 class="project__name">my_irc</h4>
-              <p class="project__desc" data-i18n="card.desc.myirc">
-                A multi-client IRC server written in C++98 around
-                non-blocking sockets and poll(), with client buffering,
-                command dispatch and channel management.
-              </p>
-              <p class="project__evidence" data-i18n-html="card.ev.myirc"><span>Hard part:</span> handling partial
-                TCP reads without treating recv() as a message boundary.</p>
-              <ul class="tags">
-                <li>C++98</li>
-                <li>sockets</li>
-                <li>poll</li>
-                <li>IRC RFC</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/shared_irc"
-                target="_blank" rel="noopener noreferrer" aria-label="View my_irc on GitHub" data-i18n-aria="aria.myirc">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
-              </a>
-            </article>
-
-            <!-- 05 · CPPS (C++ modules 06–09) — see From_scratch/readmes/CPPS_README.md -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__num mono">05</span>
-                <span class="project__domain mono" data-i18n="dom.oop">OOP / C++</span>
-              </div>
-              <h4 class="project__name">CPPS</h4>
-              <p class="project__desc" data-i18n="card.desc.cpps">
-                A C++98 exercise suite covering casts and RTTI, templates,
-                STL containers and iterators, plus Ford–Johnson
-                merge-insertion sorting experiments.
-              </p>
-              <ul class="tags">
-                <li>C++98</li>
-                <li>STL</li>
-                <li>templates</li>
-                <li>algorithms</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/CPPS" target="_blank"
-                rel="noopener noreferrer" aria-label="View CPPS on GitHub" data-i18n-aria="aria.cpps">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
-              </a>
-            </article>
-
-            <!-- 06 · cub3d — see From_scratch/readmes/cub3d_README.md -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__num mono">06</span>
-                <span class="project__domain mono" data-i18n="dom.graphics">Graphics / C</span>
-              </div>
-              <h4 class="project__name">cub3d</h4>
-              <p class="project__desc" data-i18n="card.desc.cub3d">
-                A software-rendered 2.5D raycaster written in C, using DDA
-                projection, directional texture mapping, map validation and
-                direct framebuffer rendering.
-              </p>
-              <ul class="tags">
-                <li>C</li>
-                <li>raycasting / DDA</li>
-                <li>MiniLibX</li>
-                <li>linear algebra</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/cub3d"
-                target="_blank" rel="noopener noreferrer" aria-label="View cub3d on GitHub" data-i18n-aria="aria.cub3d">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
-              </a>
-            </article>
-
-            <!-- 07 · fractol — see From_scratch/readmes/fractol_README.md -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__num mono">07</span>
-                <span class="project__domain mono" data-i18n="dom.graphics">Graphics / C</span>
-              </div>
-              <h4 class="project__name">fractol</h4>
-              <p class="project__desc" data-i18n="card.desc.fractol">
-                A real-time Mandelbrot, Julia and Burning Ship explorer with
-                cursor-centered zoom, panning and per-pixel escape-time
-                rendering.
-              </p>
-              <ul class="tags">
-                <li>C</li>
-                <li>complex maths</li>
-                <li>escape-time</li>
-                <li>framebuffer</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/fractol"
-                target="_blank" rel="noopener noreferrer" aria-label="View fractol on GitHub" data-i18n-aria="aria.fractol">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
-              </a>
-            </article>
-
-            <!-- 08 · inception — see From_scratch/readmes/inception_README.md -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__badge">
-                  <span class="project__num mono">08</span>
-                  <span class="project__featured mono" data-i18n="card.featured">Featured</span>
-                </span>
-                <span class="project__domain mono">DevOps / Docker</span>
-              </div>
-              <h4 class="project__name">inception</h4>
-              <p class="project__desc" data-i18n="card.desc.inception">
-                An isolated Docker Compose stack built from Debian-based
-                images, with Nginx TLS termination, WordPress/PHP-FPM,
-                MariaDB, private service networking and file-mounted secrets.
-              </p>
-              <p class="project__evidence" data-i18n-html="card.ev.inception"><span>Built:</span> three Debian
-                images, TLS termination and file-mounted secrets wired
-                through Compose.</p>
-              <ul class="tags">
-                <li>Docker Compose</li>
-                <li>Nginx</li>
-                <li>MariaDB</li>
-                <li>TLS 1.3</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/inception" target="_blank"
-                rel="noopener noreferrer" aria-label="View inception on GitHub" data-i18n-aria="aria.inception">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
-              </a>
-            </article>
-
-          </div>
+            </div>
+          </article>
         </div>
 
-        <div class="projects__group">
-          <h3 class="label mono" data-reveal data-i18n="projects.withAgents">Built with agents</h3>
-          <p class="projects__note" data-reveal data-i18n="projects.withAgentsNote">
-            I owned the problem framing, architecture, specifications,
-            review and iteration; LLM agents produced substantial
-            implementation work. Repository notes explain the division of
-            labor.
-          </p>
-          <div class="projects__grid">
+        <h3 class="subhead mono" data-reveal data-i18n="work.more">More hand-built work</h3>
+        <div class="work__grid">
+          <article class="project" data-reveal>
+            <div class="project__top"><span class="project__num mono">03</span><span class="project__domain mono" data-i18n="dom.concurrency">Concurrency / C</span></div>
+            <h4 class="project__name">philosophers</h4>
+            <p class="project__desc" data-i18n="work.philosophers.desc">Dining Philosophers with POSIX threads, ordered mutex acquisition and a dedicated observer for timing and termination.</p>
+            <ul class="tags"><li>C</li><li>pthreads</li><li>mutexes</li></ul>
+            <a class="project__link" href="https://github.com/On-Off-Grid/Dining_Philosophers" target="_blank" rel="noopener noreferrer" aria-label="View philosophers on GitHub"><span data-i18n="card.viewGithub">View on GitHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="project" data-reveal>
+            <div class="project__top"><span class="project__num mono">04</span><span class="project__domain mono">DevOps / Docker</span></div>
+            <h4 class="project__name">inception</h4>
+            <p class="project__desc" data-i18n="work.inception.desc">Isolated Docker Compose stack from Debian base images: Nginx TLS, WordPress/PHP-FPM and MariaDB on a private network.</p>
+            <ul class="tags"><li>Docker</li><li>Nginx</li><li>TLS 1.3</li></ul>
+            <a class="project__link" href="https://github.com/On-Off-Grid/inception" target="_blank" rel="noopener noreferrer" aria-label="View inception on GitHub"><span data-i18n="card.viewGithub">View on GitHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="project" data-reveal>
+            <div class="project__top"><span class="project__num mono">05</span><span class="project__domain mono">IPC / C</span></div>
+            <h4 class="project__name">minitalk</h4>
+            <p class="project__desc" data-i18n="work.minitalk.desc">Bit-level IPC sending strings over UNIX signals with an acknowledgement handshake.</p>
+            <ul class="tags"><li>C</li><li>SIGUSR1/2</li><li>bitwise</li></ul>
+            <a class="project__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/minitalk" target="_blank" rel="noopener noreferrer" aria-label="View minitalk on GitHub"><span data-i18n="card.viewGithub">View on GitHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="project" data-reveal>
+            <div class="project__top"><span class="project__num mono">06</span><span class="project__domain mono" data-i18n="dom.graphics">Graphics / C</span></div>
+            <h4 class="project__name">cub3d</h4>
+            <p class="project__desc" data-i18n="work.cub3d.desc">Software-rendered 2.5D raycaster: DDA projection, textured walls, map validation and direct framebuffer rendering.</p>
+            <ul class="tags"><li>C</li><li>raycasting</li><li>MiniLibX</li></ul>
+            <a class="project__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/cub3d" target="_blank" rel="noopener noreferrer" aria-label="View cub3d on GitHub"><span data-i18n="card.viewGithub">View on GitHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="project" data-reveal>
+            <div class="project__top"><span class="project__num mono">07</span><span class="project__domain mono" data-i18n="dom.graphics">Graphics / C</span></div>
+            <h4 class="project__name">fractol</h4>
+            <p class="project__desc" data-i18n="work.fractol.desc">Real-time Mandelbrot/Julia explorer with cursor-centered zoom and per-pixel escape-time rendering.</p>
+            <ul class="tags"><li>C</li><li>complex maths</li><li>escape-time</li></ul>
+            <a class="project__link" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/fractol" target="_blank" rel="noopener noreferrer" aria-label="View fractol on GitHub"><span data-i18n="card.viewGithub">View on GitHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="project" data-reveal>
+            <div class="project__top"><span class="project__num mono">08</span><span class="project__domain mono" data-i18n="dom.oop">OOP / C++</span></div>
+            <h4 class="project__name">CPPS</h4>
+            <p class="project__desc" data-i18n="work.cpps.desc">C++98 suite: casts and RTTI, templates, STL containers and iterators, plus merge-insertion experiments.</p>
+            <ul class="tags"><li>C++98</li><li>STL</li><li>templates</li></ul>
+            <a class="project__link" href="https://github.com/On-Off-Grid/CPPS" target="_blank" rel="noopener noreferrer" aria-label="View CPPS on GitHub"><span data-i18n="card.viewGithub">View on GitHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
+        </div>
 
-            <!-- 09 · IgranSense_MVP -->
-            <article class="project" data-reveal>
-              <div class="project__top">
-                <span class="project__badge">
-                  <span class="project__num mono">09</span>
-                  <span class="project__featured mono" data-i18n="card.featured">Featured</span>
-                </span>
-                <span class="project__domain mono" data-i18n="dom.fullstack">Full-stack / AI</span>
-              </div>
-              <h4 class="project__name">IgranSense MVP</h4>
-              <p class="project__desc" data-i18n="card.desc.gransense">
-                Full-stack product MVP: FastAPI backend, React/Vite frontend and
-                REST API design, deployed end to end on Vercel with docs and
-                quickstart tooling.
-              </p>
-              <p class="project__evidence" data-i18n-html="card.ev.gransense"><span>Owned:</span> the FastAPI
-                edge-simulator backend — server, REST endpoints and data files.</p>
-              <ul class="tags">
-                <li>FastAPI</li>
-                <li>React</li>
-                <li>REST</li>
-                <li>Vercel</li>
-              </ul>
-              <a class="project__link" href="https://github.com/On-Off-Grid/IgranSense_MVP" target="_blank"
-                rel="noopener noreferrer" aria-label="View IgranSense MVP on GitHub" data-i18n-aria="aria.gransense">
-                <span data-i18n="card.viewGithub">View on GitHub</span> <i data-lucide="arrow-up-right"></i>
-              </a>
-            </article>
-
-          </div>
+        <h3 class="subhead mono" data-reveal data-i18n="work.agents">Agent-assisted · secondary (framing &amp; review mine)</h3>
+        <div class="work__grid">
+          <article class="project" data-reveal>
+            <div class="project__top"><span class="project__num mono">09</span><span class="project__domain mono" data-i18n="dom.fullstack">Full-stack / AI</span></div>
+            <h4 class="project__name">IgranSense MVP</h4>
+            <p class="project__desc" data-i18n="work.igran.desc">Product MVP: FastAPI backend and REST design (owned), with a React/Vite frontend deployed end to end. Agents produced much of the implementation.</p>
+            <ul class="tags"><li>FastAPI</li><li>REST</li><li>React</li></ul>
+            <a class="project__link" href="https://github.com/On-Off-Grid/IgranSense_MVP" target="_blank" rel="noopener noreferrer" aria-label="View IgranSense MVP on GitHub"><span data-i18n="card.viewGithub">View on GitHub</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- THE UNEXPECTED PATH -->
-    <section class="path section" id="journey" aria-labelledby="path-title">
+    <!-- 03 · RESEARCH & EXPERIMENTS -->
+    <section class="section research" id="research" aria-labelledby="research-title">
       <div class="container">
-        <p class="label mono" data-reveal data-i18n="path.label">The unexpected path</p>
-        <h2 class="path__title" id="path-title" data-reveal data-i18n-html="path.title">
-          A technical path<br>built through<br><span class="accent">detours.</span>
-        </h2>
-
-        <ol class="path__list">
-          <li class="path__item"><span class="path__num mono">01</span>
-            <p data-i18n-html="path.1">Construction taught me <span>that plans meet reality</span>.</p>
-          </li>
-          <li class="path__item"><span class="path__num mono">02</span>
-            <p data-i18n-html="path.2">Retail taught me <span>to decide while things move</span>.</p>
-          </li>
-          <li class="path__item"><span class="path__num mono">03</span>
-            <p data-i18n-html="path.3">1337 forced me close to <span>processes, memory and networks</span>.</p>
-          </li>
-          <li class="path__item"><span class="path__num mono">04</span>
-            <p data-i18n-html="path.4">Leaving it forced me to <span>choose my own direction</span>.</p>
-          </li>
-          <li class="path__item path__item--last"><span class="path__num mono">05</span>
-            <p data-i18n-html="path.5">Now I'm consolidating the foundation and building in public.</p>
-          </li>
-        </ol>
+        <p class="label mono" data-reveal data-i18n="research.label">03 — Research &amp; experiments</p>
+        <h2 class="section__title" id="research-title" data-reveal data-i18n-html="research.title">In progress —<br><span class="accent">not yet finished.</span></h2>
+        <p class="research__note" data-reveal data-i18n="research.note">Exploratory work, kept separate from completed projects. Studies and experiments in motion — not shipped artifacts, and no results claimed.</p>
+        <div class="exp">
+          <article class="exp-card" data-reveal>
+            <span class="status status--study" data-i18n="status.studying">● Studying</span>
+            <h4 data-i18n="research.r1.h">x86-64 &amp; reverse engineering</h4>
+            <p data-i18n="research.r1.p">The C/ASM boundary and binary analysis, through Heavy Wizardry 101 in a sandbox.</p>
+          </article>
+          <article class="exp-card" data-reveal>
+            <span class="status status--study" data-i18n="status.labs">● Study &amp; labs</span>
+            <h4 data-i18n="research.r2.h">Exploitation fundamentals</h4>
+            <p data-i18n="research.r2.p">Memory-safety bugs and controlled exploitation, on code I own or am authorized to test.</p>
+          </article>
+          <article class="exp-card" data-reveal>
+            <span class="status status--wip" data-i18n="status.private">● Private experiment</span>
+            <h4 data-i18n="research.r3.h">Agent bug-bounty harness</h4>
+            <p data-i18n="research.r3.p">An agent-assisted recon/reporting harness. Framing, specs and review are mine; a side activity, not a security claim.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="experience section" id="work" aria-labelledby="exp-title">
+    <!-- 04 · TECHNICAL JOURNEY -->
+    <section class="section journey" id="journey" aria-labelledby="journey-title">
       <div class="container">
         <div class="section__head">
-          <p class="label mono" data-reveal data-i18n="exp.label">03 — Experience</p>
-          <h2 class="section__title" id="exp-title" data-reveal data-i18n-html="exp.title">
-            Work before software<br>still shapes <span class="accent">how I build.</span>
-          </h2>
+          <p class="label mono" data-reveal data-i18n="journey.label">04 — Technical journey</p>
+          <h2 class="section__title" id="journey-title" data-reveal data-i18n-html="journey.title">A path built<br>through <span class="accent">detours.</span></h2>
         </div>
-
         <div class="timeline">
           <span class="timeline__line" aria-hidden="true"><span class="timeline__fill" id="timelineFill"></span></span>
-
-          <article class="tl" data-reveal>
-            <span class="tl__dot" aria-hidden="true"></span>
-            <p class="tl__year mono">2021 — 2026</p>
-            <div class="tl__body">
-              <h3 class="tl__role" data-i18n="exp.role.1">Construction Site Manager</h3>
-              <p class="tl__org mono">Espace Travaux du Sud</p>
-              <p class="tl__desc" data-i18n="exp.desc.1">
-                Supervised construction projects from groundwork to delivery,
-                coordinating site teams, subcontractors, logistics, safety,
-                budgets and client relationships.
-              </p>
-              <ul class="tags">
-                <li>Leadership</li>
-                <li data-i18n="exp.tag.pm">Project Management</li>
-                <li>Coordination</li>
-                <li data-i18n="exp.tag.negotiation">Negotiation</li>
-                <li data-i18n="exp.tag.operations">Operations</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="tl" data-reveal>
-            <span class="tl__dot" aria-hidden="true"></span>
-            <p class="tl__year mono">2020 — 2021</p>
-            <div class="tl__body">
-              <h3 class="tl__role" data-i18n="exp.role.2">Store Manager</h3>
-              <p class="tl__org mono">JibJib</p>
-              <p class="tl__desc" data-i18n="exp.desc.2">
-                Managed daily store operations at a delivery startup,
-                coordinating teams, inventory, logistics and customer
-                experience.
-              </p>
-              <ul class="tags">
-                <li data-i18n="exp.tag.operations">Operations</li>
-                <li data-i18n="exp.tag.team">Team Coordination</li>
-                <li data-i18n="exp.tag.logistics">Logistics</li>
-                <li data-i18n="exp.tag.organization">Organization</li>
-                <li data-i18n="exp.tag.custexp">Customer Experience</li>
-              </ul>
-            </div>
-          </article>
-
           <article class="tl" data-reveal>
             <span class="tl__dot" aria-hidden="true"></span>
             <p class="tl__year mono">2024 — 2026</p>
             <div class="tl__body">
-              <h3 class="tl__role" data-i18n="exp.role.3">Software Engineering Curriculum</h3>
-              <p class="tl__org mono">1337 Coding School</p>
-              <p class="tl__desc" data-i18n="exp.desc.3">
-                Worked through low-level C and C++ projects covering
-                processes, threads, networking, graphics and container
-                infrastructure before leaving the cursus without completing it.
-              </p>
+              <h3 class="tl__role" data-i18n="journey.1.role">1337 Coding School</h3>
+              <p class="tl__desc" data-i18n="journey.1.desc">Low-level C and C++ projects: processes, threads, networking, graphics and container infrastructure. Left the cursus before completing it.</p>
+            </div>
+          </article>
+          <article class="tl" data-reveal>
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__year mono">2021 — 2026</p>
+            <div class="tl__body">
+              <h3 class="tl__role" data-i18n="journey.2.role">Construction site manager</h3>
+              <p class="tl__org mono">Espace Travaux du Sud</p>
+              <p class="tl__desc" data-i18n="journey.2.desc">Coordinated teams, subcontractors, logistics, safety and budgets from groundwork to delivery — where plans meet reality.</p>
+            </div>
+          </article>
+          <article class="tl" data-reveal>
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__year mono">2020 — 2021</p>
+            <div class="tl__body">
+              <h3 class="tl__role" data-i18n="journey.3.role">Store manager · delivery startup</h3>
+              <p class="tl__org mono">JibJib</p>
+              <p class="tl__desc" data-i18n="journey.3.desc">Ran daily operations, inventory and logistics — deciding while things move.</p>
+            </div>
+          </article>
+          <article class="tl" data-reveal>
+            <span class="tl__dot" aria-hidden="true"></span>
+            <p class="tl__year mono">2026 —</p>
+            <div class="tl__body">
+              <h3 class="tl__role" data-i18n="journey.4.role">Independent &amp; consolidating</h3>
+              <p class="tl__desc" data-i18n="journey.4.desc">Rebuilding depth, going lower into assembly and reverse engineering, and building in public.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section class="education section" aria-labelledby="edu-title">
+    <!-- 05 · FOUNDATION & DIRECTION -->
+    <section class="section foundation" id="foundation" aria-labelledby="foundation-title">
       <div class="container">
         <div class="section__head">
-          <p class="label mono" data-reveal data-i18n="edu.label">04 — Education</p>
-          <h2 class="sr-only" id="edu-title" data-i18n="edu.sr">Education</h2>
+          <p class="label mono" data-reveal data-i18n="foundation.label">05 — Foundation &amp; direction</p>
+          <h2 class="section__title" id="foundation-title" data-reveal data-i18n-html="foundation.title">Honest confidence —<br>and where it's <span class="accent">heading.</span></h2>
         </div>
-
-        <div class="edu__feature" data-reveal>
-          <span class="edu__ghost" aria-hidden="true">1337</span>
-          <div class="edu__feature-body">
-            <p class="mono muted">2024 — 2026</p>
-            <h3 class="edu__name">1337 <span>Coding School</span></h3>
-            <p class="edu__degree mono" data-i18n="edu.degree">Software engineering curriculum — not completed</p>
-            <p class="edu__note" data-i18n="edu.note">
-              Coursework and projects in C, C++98, UNIX processes,
-              concurrency, networking, graphics and container infrastructure.
-            </p>
-          </div>
-        </div>
-
-        <div class="edu__row" data-reveal>
-          <div>
-            <p class="mono muted">2023 — 2024</p>
-            <h3 class="edu__name edu__name--sm">ALX Academy</h3>
-            <p class="edu__degree mono" data-i18n="edu.alxDegree">Backend development coursework</p>
-          </div>
-          <i data-lucide="graduation-cap" class="edu__icon" aria-hidden="true"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="skills section" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="skills__head">
-          <p class="label mono" data-reveal data-i18n="skills.label">Capabilities</p>
-          <h2 class="section__title" id="skills-title" data-reveal data-i18n-html="skills.title">Tools I can<br>work with</h2>
-        </div>
-
-        <!-- Three confidence tiers, not one flat claim of mastery.
-             Rows keep the existing numbered/hover treatment; renumber if you
-             add or remove rows. -->
-        <ul class="skills__list">
-          <li>
-            <span class="mono">01</span>
-            <span class="skills__cat" data-i18n="skills.cat1">Foundations</span>
-            <span class="skills__items" data-i18n="skills.items1">C · C++98 · Linux · processes · file descriptors · sockets · pthreads</span>
+        <ul class="tiers">
+          <li data-reveal>
+            <span class="tiers__n mono">01</span>
+            <span class="tiers__cat" data-i18n="tier1.cat">Foundations</span>
+            <span class="tiers__items mono" data-i18n="tier1.items">C · C++98 · Linux · processes · file descriptors · sockets · pthreads</span>
           </li>
-          <li>
-            <span class="mono">02</span>
-            <span class="skills__cat" data-i18n="skills.cat2">Working knowledge</span>
-            <span class="skills__items">Docker Compose · Nginx · Python · FastAPI · Git · Bash</span>
+          <li data-reveal>
+            <span class="tiers__n mono">02</span>
+            <span class="tiers__cat" data-i18n="tier2.cat">Working knowledge</span>
+            <span class="tiers__items mono">Docker Compose · Nginx · Python · FastAPI · Git · Bash</span>
           </li>
-          <li>
-            <span class="mono">03</span>
-            <span class="skills__cat" data-i18n="skills.cat3">Exploring now</span>
-            <span class="skills__items" data-i18n="skills.items3">Modern C++ · embedded Linux · x86-64 assembly · reverse engineering · security automation · LLM agents</span>
+          <li data-reveal>
+            <span class="tiers__n mono">03</span>
+            <span class="tiers__cat" data-i18n="tier3.cat">Exploring now</span>
+            <span class="tiers__items mono" data-i18n="tier3.items">x86-64 assembly · reverse engineering · embedded Linux · security automation</span>
           </li>
         </ul>
-      </div>
-    </section>
 
-    <!-- CURRENT DIRECTION -->
-    <section class="building section" aria-labelledby="building-title">
-      <div class="container split">
-        <div class="split__aside">
-          <p class="label mono" data-reveal data-i18n="building.label">Current direction</p>
-          <h2 class="sr-only" id="building-title" data-i18n="building.label">Current direction</h2>
-        </div>
-        <div class="split__body">
-          <p class="about__lead" data-reveal data-i18n="building.lead">
-            Rebuilding depth after a broad two-year sprint: modern C++,
-            Linux networking, embedded/IoT foundations and security
-            automation.
-          </p>
-          <div class="building__card" data-reveal>
-            <strong data-i18n="building.strong">Active experiments</strong>
-            <span class="building__line" aria-hidden="true"></span>
-            <p class="muted" data-i18n-html="building.card">
-              Private agent-orchestration experiments: an agent-assisted
-              bug-bounty harness and a control plane for model routing,
-              budgets, egress policy and memory. The framing, specifications,
-              review and merge decisions are mine; agents produced much of the
-              implementation. Experiments in orchestration and software design
-              — not claims of autonomous security expertise. Alongside them
-              I'm going lower, into x86-64 assembly, reverse engineering and
-              binary exploitation, following <em>Heavy Wizardry 101</em>.
-            </p>
-          </div>
-          <p class="building__extra" data-reveal data-i18n-html="building.extra">
-            I'm also revisiting
-            <a href="https://github.com/On-Off-Grid/IgranSense_MVP" target="_blank" rel="noopener noreferrer">IgranSense</a>
-            as a practical bridge between software, sensors and agriculture.
-          </p>
+        <p class="beyond__note mono" data-reveal data-i18n="foundation.beyondNote">Beyond the terminal — long-term direction, not current claims</p>
+        <div class="beyond">
+          <article class="beyond-card" data-reveal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            <h4 data-i18n="beyond.1.h">Embedded Linux</h4>
+            <p data-i18n="beyond.1.p">Board bring-up, cross-compilation, the userspace/kernel boundary.</p>
+          </article>
+          <article class="beyond-card" data-reveal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <h4 data-i18n="beyond.2.h">Firmware</h4>
+            <p data-i18n="beyond.2.p">Reading, dumping and analyzing firmware; the update and trust chain.</p>
+          </article>
+          <article class="beyond-card" data-reveal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            <h4 data-i18n="beyond.3.h">Hardware protocols</h4>
+            <p data-i18n="beyond.3.p">UART, SPI, I²C and the bus-level attack surface.</p>
+          </article>
+          <article class="beyond-card" data-reveal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+            <h4 data-i18n="beyond.4.h">Device security</h4>
+            <p data-i18n="beyond.4.p">Threat-modeling connected devices; small security hardware.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- PHILOSOPHY -->
-    <section class="philosophy section" aria-labelledby="phil-title">
+    <!-- 06 · CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <p class="label mono" data-reveal data-i18n="phil.label">Personal philosophy</p>
-        <blockquote class="phil__quote" id="phil-title">
-          <span class="line"><span data-i18n="phil.q1">I would rather</span></span>
-          <span class="line"><span data-i18n="phil.q2">show unfinished</span></span>
-          <span class="line"><span data-i18n="phil.q3">understanding than</span></span>
-          <span class="line"><span class="accent" data-i18n="phil.q4">borrow the appearance</span></span>
-          <span class="line"><span class="accent" data-i18n="phil.q5">of expertise.</span></span>
-        </blockquote>
-        <p class="phil__note" data-reveal data-i18n="phil.note">
-          My work crosses low-level code, operations and AI-assisted systems.
-          The common thread is not mastery; it is learning how the layers
-          connect and being explicit about what I did, what an agent did,
-          and what still needs work.
-        </p>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <p class="label mono" data-reveal>05 — Contact</p>
-        <h2 class="contact__title" id="contact-title" data-reveal data-i18n-html="contact.title">
-          If the work<br>is relevant,<br><span class="accent">write.</span>
-        </h2>
-
+        <p class="label mono" data-reveal data-i18n="contact.label">06 — Contact</p>
+        <h2 class="contact__title" id="contact-title" data-reveal data-i18n-html="contact.title">If the work<br>is relevant,<br><span class="accent">reach out.</span></h2>
         <div class="contact__grid">
-          <p class="contact__note" data-reveal data-i18n="contact.note">
-            I'm open to internships and collaborations around systems,
-            networking, embedded/IoT, developer tooling and security
-            automation. No ceremony needed — mention what you are building
-            and where help is useful.
-          </p>
+          <p class="contact__note" data-reveal data-i18n="contact.note">Open to internships and collaboration around systems, security and embedded work. Best reached on GitHub or LinkedIn.</p>
           <div class="contact__actions" data-reveal>
-            <a class="btn btn--primary magnetic" href="https://github.com/On-Off-Grid" target="_blank"
-              rel="noopener noreferrer" data-cursor="hide" aria-label="View Souhail Ouichou's GitHub profile" data-i18n-aria="github.aria">
-              <span data-i18n="contact.cta">View GitHub</span>
-              <i data-lucide="arrow-up-right"></i>
+            <a class="contact-row magnetic" href="https://github.com/On-Off-Grid" target="_blank" rel="noopener noreferrer" data-cursor="hide" aria-label="View Souhail Ouichou's GitHub profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.9 2.3 5.8 2.6 5.8 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              <span><small class="mono">GitHub</small><b>On-Off-Grid</b></span>
+            </a>
+            <a class="contact-row magnetic" href="https://www.linkedin.com/in/souhail-ouichou/" target="_blank" rel="noopener noreferrer" data-cursor="hide" aria-label="View Souhail Ouichou's LinkedIn profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 0 1 4 0v3"/></svg>
+              <span><small class="mono">LinkedIn</small><b>souhail-ouichou</b></span>
             </a>
           </div>
         </div>
@@ -806,20 +498,18 @@
     <div class="container footer__grid">
       <div>
         <p class="footer__name">Souhail Ouichou</p>
-        <p class="mono muted" data-i18n="footer.tagline">Systems learner · Software builder · Salé, Morocco</p>
+        <p class="mono muted" data-i18n="footer.tagline">Systems &amp; security · Salé, Morocco</p>
       </div>
       <div class="footer__right">
-        <a class="footer__link" href="https://github.com/On-Off-Grid" target="_blank"
-          rel="noopener noreferrer">
-          GitHub <i data-lucide="arrow-up-right"></i>
+        <a class="footer__link" href="https://github.com/On-Off-Grid" target="_blank" rel="noopener noreferrer">
+          GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <a class="footer__link" href="https://www.linkedin.com/in/souhail-ouichou/" target="_blank"
-          rel="noopener noreferrer">
-          LinkedIn <i data-lucide="arrow-up-right"></i>
+        <a class="footer__link" href="https://www.linkedin.com/in/souhail-ouichou/" target="_blank" rel="noopener noreferrer">
+          LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
         <!-- Blog: live on Cloudflare Pages -->
         <a class="footer__link" href="https://patterns-in-code-and-culture.pages.dev" target="_blank" rel="noopener noreferrer" title="Patterns in Code and Culture — blog" aria-label="Blog — Patterns in Code and Culture" data-i18n-title="blog.title" data-i18n-aria="blog.aria">
-          Blog <i data-lucide="arrow-up-right"></i>
+          <span data-i18n="footer.blog">Read the journal</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
         <p class="mono muted">© 2026 Souhail Ouichou</p>
       </div>
@@ -828,7 +518,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>

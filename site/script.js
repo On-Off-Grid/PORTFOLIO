@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOUHAIL OUICHOU — PORTFOLIO / script.js
+   SOUHAIL OUICHOU — PORTFOLIO / script.js  (redesign v2)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -10,8 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollProgress();
   initMobileMenu();
   initMagneticButtons();
-
-  if (window.lucide) lucide.createIcons();
 });
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,7 +35,7 @@ function initThemeToggle() {
   const meta = document.querySelector('meta[name="theme-color"]');
   const sysLight = window.matchMedia("(prefers-color-scheme: light)");
 
-  const themeColor = () => (root.dataset.theme === "light" ? "#F4F4F0" : "#080808");
+  const themeColor = () => (root.dataset.theme === "light" ? "#F3F1EA" : "#0a0a0a");
 
   const paint = (theme) => {
     root.dataset.theme = theme;
@@ -50,7 +48,6 @@ function initThemeToggle() {
 
   paint(root.dataset.theme || (sysLight.matches ? "light" : "dark"));
 
-  /* Re-label after a language switch (i18n.js) */
   document.addEventListener("i18n:applied", () => {
     if (btn) btn.setAttribute("aria-label", uiText(root.dataset.theme !== "light" ? "theme.toLight" : "theme.toDark"));
   });
@@ -78,9 +75,7 @@ function initNavigation() {
   const nav = document.getElementById("nav");
   if (!nav) return;
 
-  const onScroll = () => {
-    nav.classList.toggle("is-scrolled", window.scrollY > 40);
-  };
+  const onScroll = () => { nav.classList.toggle("is-scrolled", window.scrollY > 40); };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -128,7 +123,6 @@ function initMobileMenu() {
 
   menu.inert = true;
 
-  /* Follow the active language (i18n.js) */
   document.addEventListener("i18n:applied", () => {
     toggle.setAttribute("aria-label", uiText(menu.classList.contains("is-open") ? "menu.close" : "menu.open"));
   });
@@ -153,7 +147,6 @@ function initMobileMenu() {
 function initScrollProgress() {
   const bar = document.getElementById("progressBar");
   if (!bar) return;
-
   let ticking = false;
 
   const update = () => {
@@ -164,17 +157,9 @@ function initScrollProgress() {
     ticking = false;
   };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        window.requestAnimationFrame(update);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
-
+  window.addEventListener("scroll", () => {
+    if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
   window.addEventListener("resize", update);
   update();
 }
@@ -185,11 +170,7 @@ function initCursor() {
   if (!cursor) return;
 
   const finePointer = window.matchMedia("(pointer: fine)").matches;
-  if (!finePointer) return;
-
-  /* Reduced motion: keep the native cursor, no follower ring (CSS leaves
-     .cursor at display:none when this returns early) */
-  if (prefersReducedMotion) return;
+  if (!finePointer || prefersReducedMotion) return;
 
   cursor.style.display = "grid";
 
@@ -198,15 +179,10 @@ function initCursor() {
   let currentX = mouseX;
   let currentY = mouseY;
 
-  document.addEventListener(
-    "mousemove",
-    (event) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-      cursor.classList.remove("is-hidden");
-    },
-    { passive: true }
-  );
+  document.addEventListener("mousemove", (event) => {
+    mouseX = event.clientX; mouseY = event.clientY;
+    cursor.classList.remove("is-hidden");
+  }, { passive: true });
 
   document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
 
@@ -218,19 +194,13 @@ function initCursor() {
   };
   render();
 
-  /* Elements that make the cursor grow on hover (.project = work cards) */
-  const hoverTargets = document.querySelectorAll("a, button, .tl, .skills__list li, .project");
+  const hoverTargets = document.querySelectorAll("a, button, .tl, .project, .casecard, .fcard, .exp-card, .beyond-card");
   hoverTargets.forEach((el) => {
     el.addEventListener("mouseenter", () => {
-      if (el.dataset.cursor === "hide") {
-        cursor.classList.add("is-hidden");
-      } else {
-        cursor.classList.add("is-active");
-      }
+      if (el.dataset.cursor === "hide") cursor.classList.add("is-hidden");
+      else cursor.classList.add("is-active");
     });
-    el.addEventListener("mouseleave", () => {
-      cursor.classList.remove("is-active", "is-hidden");
-    });
+    el.addEventListener("mouseleave", () => cursor.classList.remove("is-active", "is-hidden"));
   });
 }
 
@@ -240,17 +210,13 @@ function initMagneticButtons() {
 
   document.querySelectorAll(".magnetic").forEach((el) => {
     const strength = 0.22;
-
     el.addEventListener("mousemove", (event) => {
       const rect = el.getBoundingClientRect();
       const x = (event.clientX - rect.left - rect.width / 2) * strength;
       const y = (event.clientY - rect.top - rect.height / 2) * strength;
       el.style.transform = "translate(" + x + "px," + y + "px)";
     });
-
-    el.addEventListener("mouseleave", () => {
-      el.style.transform = "translate(0,0)";
-    });
+    el.addEventListener("mouseleave", () => { el.style.transform = "translate(0,0)"; });
   });
 }
 
@@ -262,7 +228,6 @@ function initAnimations() {
 
   /* Hero intro */
   const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
   heroTl
     .from("#nav", { y: -16, autoAlpha: 0, duration: 0.7 })
     .from(".hero__eyebrow", { y: 18, autoAlpha: 0, duration: 0.6 }, "-=0.3")
@@ -270,76 +235,23 @@ function initAnimations() {
     .from(".hero__accent-line", { scaleX: 0, duration: 0.8, transformOrigin: "0 50%" }, "-=0.45")
     .from(".hero__lede", { y: 20, autoAlpha: 0, duration: 0.7 }, "-=0.55")
     .from(".hero__actions .btn", { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, "-=0.45")
-    .from(".portrait__frame", { y: 60, autoAlpha: 0, duration: 1 }, "-=0.95")
-    .from(".portrait__caption", { autoAlpha: 0, duration: 0.5 }, "-=0.35")
+    .from(".panel", { y: 50, autoAlpha: 0, duration: 1 }, "-=0.95")
     .from(".hero__scroll", { autoAlpha: 0, y: 12, duration: 0.6 }, "-=0.3");
 
-  /* Generic reveals */
+  /* Generic reveals (focus cards, cases, projects, research, tiers, beyond, timeline rows…) */
   gsap.utils.toArray("[data-reveal]").forEach((el) => {
     gsap.from(el, {
-      y: 38,
-      autoAlpha: 0,
-      duration: 0.9,
-      ease: "power3.out",
+      y: 38, autoAlpha: 0, duration: 0.9, ease: "power3.out",
       scrollTrigger: { trigger: el, start: "top 88%" }
     });
   });
 
-  /* Unexpected path — progressive reveal */
-  gsap.from(".path__item", {
-    y: 40,
-    autoAlpha: 0,
-    duration: 0.85,
-    stagger: 0.14,
-    ease: "power3.out",
-    scrollTrigger: { trigger: ".path__list", start: "top 80%" }
-  });
-
-  /* Experience timeline line */
+  /* Experience timeline fill */
   const timelineFill = document.getElementById("timelineFill");
   if (timelineFill) {
-    gsap.fromTo(
-      timelineFill,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".timeline",
-          start: "top 75%",
-          end: "bottom 70%",
-          scrub: 0.4
-        }
-      }
-    );
-  }
-
-  /* Skills rows */
-  gsap.from(".skills__list li", {
-    y: 30,
-    autoAlpha: 0,
-    duration: 0.7,
-    stagger: 0.07,
-    ease: "power3.out",
-    scrollTrigger: { trigger: ".skills__list", start: "top 82%" }
-  });
-
-  /* Philosophy quote */
-  gsap.from(".phil__quote .line > span", {
-    yPercent: 110,
-    duration: 0.95,
-    stagger: 0.1,
-    ease: "power4.out",
-    scrollTrigger: { trigger: ".phil__quote", start: "top 78%" }
-  });
-
-  /* Ghost number parallax */
-  const ghost = document.querySelector(".edu__ghost");
-  if (ghost) {
-    gsap.to(ghost, {
-      yPercent: -12,
-      ease: "none",
-      scrollTrigger: { trigger: ".edu__feature", start: "top bottom", end: "bottom top", scrub: true }
+    gsap.fromTo(timelineFill, { scaleY: 0 }, {
+      scaleY: 1, ease: "none",
+      scrollTrigger: { trigger: ".timeline", start: "top 75%", end: "bottom 70%", scrub: 0.4 }
     });
   }
 
