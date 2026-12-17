@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-doc="rxdoc">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = new URLSearchParams(location.search).get("theme"); } catch (e) { }
+      try { theme = theme || localStorage.getItem("theme"); } catch (e) { }
+      if (theme !== "light" && theme !== "dark") { theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+      document.documentElement.dataset.theme = theme;
+      var lang = null;
+      try { lang = new URLSearchParams(location.search).get("lang"); } catch (e) { }
+      try { lang = lang || localStorage.getItem("lang"); } catch (e) { }
+      if (lang !== "fr" && lang !== "en") {
+        var first = navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language;
+        lang = (first || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <title>x86-64 & reverse engineering — research — Souhail Ouichou</title>
+  <meta name="description" content="Research log (in progress): x86-64 assembly and reverse engineering — what I'm studying, how, and what I've learned so far. Study and labs only.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C8FF32'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#doc" data-i18n="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" data-i18n="cursor.view">VIEW</span></div>
+
+  <header class="docnav">
+    <div class="docnav__in">
+      <a class="docnav__back" href="index.html#research">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span data-i18n="rx.back">Research &amp; experiments</span>
+      </a>
+      <div class="docnav__tools">
+        <button class="nav__theme" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle light / dark" data-i18n-title="theme.title">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="nav__lang mono" id="langToggle" type="button" aria-label="Switch to French" title="Switch to French">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="doc" class="container docpage">
+    <div class="dochead">
+      <div class="dochead__meta">
+        <span class="status status--study" style="margin:0" data-i18n="rx.status">● In progress · study &amp; labs</span>
+        <span data-i18n="rx.started">Started 2026</span>
+      </div>
+      <h1 data-i18n="rx.title">x86-64 &amp; reverse engineering</h1>
+      <p data-i18n="rx.lead">A learning track, not a finished project. This page is a live log of what I'm studying and how — deliberately free of results or claims I can't yet back up.</p>
+    </div>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.01"/></svg>
+      <p data-i18n-html="rx.notice"><b>Status: in progress.</b> Nothing here is presented as a completed result. All work is on code I own or am explicitly authorized to test.</p>
+    </div>
+
+    <div class="doclayout">
+      <aside class="docside" aria-label="On this page">
+        <p class="docside__l" data-i18n="cs.onpage">On this page</p>
+        <nav>
+          <a href="#what" data-i18n="rx.s.what">What I'm exploring</a>
+          <a href="#why" data-i18n="rx.s.why">Why</a>
+          <a href="#approach" data-i18n="rx.s.approach">Approach</a>
+          <a href="#learned" data-i18n="rx.s.learned">Learned so far</a>
+          <a href="#tools" data-i18n="rx.s.tools">Tools</a>
+          <a href="#scope" data-i18n="rx.s.scope">Scope &amp; ethics</a>
+        </nav>
+      </aside>
+
+      <div class="docbody">
+        <section class="docblock" id="what">
+          <div class="docblock__h"><span class="docblock__n mono">01</span><h2 data-i18n="rx.s.what">What I'm exploring</h2></div>
+          <p data-i18n="rx.what.p">The boundary between C and x86-64 assembly, and how to read a compiled binary back into a mental model: calling conventions, the stack frame, how the compiler lays out data, and what static and dynamic analysis can recover.</p>
+        </section>
+        <section class="docblock" id="why">
+          <div class="docblock__h"><span class="docblock__n mono">02</span><h2 data-i18n="rx.s.why">Why</h2></div>
+          <p data-i18n="rx.why.p">Everything above this layer — shells, servers, containers — eventually bottoms out here. Understanding the machine directly is the foundation for the security and embedded work I'm aiming at.</p>
+        </section>
+        <section class="docblock" id="approach">
+          <div class="docblock__h"><span class="docblock__n mono">03</span><h2 data-i18n="rx.s.approach">Current approach</h2></div>
+          <ul class="spec-list">
+            <li data-i18n-html="rx.a1">Working through <strong>Heavy Wizardry 101</strong> in an isolated sandbox.</li>
+            <li data-i18n="rx.a2">Compiling small C programs and reading the emitted assembly against the source.</li>
+            <li data-i18n="rx.a3">Single-stepping in a debugger to watch the stack and registers change.</li>
+          </ul>
+        </section>
+        <section class="docblock" id="learned">
+          <div class="docblock__h"><span class="docblock__n mono">04</span><h2 data-i18n="rx.s.learned">What I've learned so far</h2></div>
+          <p data-i18n="rx.learned.p">Notes, not conclusions: how arguments move through registers before the stack under the System V ABI; why the frame pointer is optional; and how much structure a disassembler can rebuild from an unstripped binary versus a stripped one.</p>
+        </section>
+        <section class="docblock" id="tools">
+          <div class="docblock__h"><span class="docblock__n mono">05</span><h2 data-i18n="rx.s.tools">Tools</h2></div>
+          <ul class="spec-list">
+            <li data-i18n-html="rx.t1"><strong>gdb</strong> — dynamic analysis, stepping, inspecting memory.</li>
+            <li data-i18n-html="rx.t2"><strong>objdump / readelf</strong> — disassembly and ELF layout.</li>
+            <li data-i18n-html="rx.t3"><strong>Ghidra</strong> — static analysis and decompilation for larger binaries.</li>
+          </ul>
+        </section>
+        <section class="docblock" id="scope">
+          <div class="docblock__h"><span class="docblock__n mono">06</span><h2 data-i18n="rx.s.scope">Scope &amp; ethics</h2></div>
+          <p class="outcome" data-i18n="rx.scope.p">Study and labs only, on binaries I own or am authorized to analyze. The point is to understand systems deeply — the same understanding that defenders and builders of secure devices need.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__name">Souhail Ouichou</p>
+        <p class="mono muted" data-i18n="footer.tagline">Systems &amp; security · Salé, Morocco</p>
+      </div>
+      <div class="footer__right">
+        <a class="footer__link" href="index.html#research"><span data-i18n="rx.back">Research &amp; experiments</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

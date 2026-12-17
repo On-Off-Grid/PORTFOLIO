@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-doc="csdoc">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = new URLSearchParams(location.search).get("theme"); } catch (e) { }
+      try { theme = theme || localStorage.getItem("theme"); } catch (e) { }
+      if (theme !== "light" && theme !== "dark") { theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+      document.documentElement.dataset.theme = theme;
+      var lang = null;
+      try { lang = new URLSearchParams(location.search).get("lang"); } catch (e) { }
+      try { lang = lang || localStorage.getItem("lang"); } catch (e) { }
+      if (lang !== "fr" && lang !== "en") {
+        var first = navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language;
+        lang = (first || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <title>minishell — case study — Souhail Ouichou</title>
+  <meta name="description" content="Case study: minishell, a POSIX command interpreter in C — problem, constraints, architecture, implementation, decisions, challenges and outcome.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C8FF32'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#doc" data-i18n="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" data-i18n="cursor.view">VIEW</span></div>
+
+  <header class="docnav">
+    <div class="docnav__in">
+      <a class="docnav__back" href="index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span data-i18n="cs.back">Selected work</span>
+      </a>
+      <div class="docnav__tools">
+        <button class="nav__theme" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle light / dark" data-i18n-title="theme.title">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="nav__lang mono" id="langToggle" type="button" aria-label="Switch to French" title="Switch to French">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="doc" class="container docpage">
+    <div class="dochead">
+      <div class="dochead__meta">
+        <span class="bd" data-i18n="card.caseBadge">Case study</span>
+        <span data-i18n="dom.systems">Systems / C</span>
+        <span data-i18n="cs.role">Solo · 2024</span>
+        <span data-i18n="cs.flags">C99 · Valgrind-clean</span>
+      </div>
+      <h1>minishell</h1>
+      <p data-i18n="cs.lead">A POSIX-style command interpreter written in C — the project where I first had to hold a whole system in my head at once: parsing, process control, and the exact state of the terminal.</p>
+    </div>
+
+    <div class="doclayout">
+      <aside class="docside" aria-label="On this page">
+        <p class="docside__l" data-i18n="cs.onpage">On this page</p>
+        <nav>
+          <a href="#problem" data-i18n="cs.s.problem">Problem</a>
+          <a href="#constraints" data-i18n="cs.s.constraints">Constraints</a>
+          <a href="#arch" data-i18n="cs.s.arch">Architecture</a>
+          <a href="#impl" data-i18n="cs.s.impl">Implementation</a>
+          <a href="#decisions" data-i18n="cs.s.dec">Decisions</a>
+          <a href="#challenges" data-i18n="cs.s.chal">Challenges</a>
+          <a href="#outcome" data-i18n="cs.s.out">Outcome</a>
+        </nav>
+      </aside>
+
+      <div class="docbody">
+        <section class="docblock" id="problem">
+          <div class="docblock__h"><span class="docblock__n mono">01</span><h2 data-i18n="cs.s.problem">Problem</h2></div>
+          <p data-i18n-html="cs.problem.p">Build a working shell that behaves like Bash for the common cases: run commands found on <strong>PATH</strong>, chain them with pipes, redirect input and output, expand variables, and stay responsive to signals — all without leaking memory or mishandling the terminal.</p>
+        </section>
+
+        <section class="docblock" id="constraints">
+          <div class="docblock__h"><span class="docblock__n mono">02</span><h2 data-i18n="cs.s.constraints">Constraints</h2></div>
+          <ul class="spec-list">
+            <li data-i18n="cs.c1">C99 with a restricted set of allowed libc functions.</li>
+            <li data-i18n="cs.c2">Valgrind-clean: no leaks, including on error paths.</li>
+            <li data-i18n="cs.c3">One global only, reserved for signal handling.</li>
+            <li data-i18n="cs.c4">Behaviour cross-checked against Bash for the required subset.</li>
+          </ul>
+        </section>
+
+        <section class="docblock" id="arch">
+          <div class="docblock__h"><span class="docblock__n mono">03</span><h2 data-i18n="cs.s.arch">Architecture</h2></div>
+          <p data-i18n="cs.arch.p">Input flows through a clear pipeline, so each stage can be tested on its own before the executor runs anything.</p>
+          <div class="docdiagram">
+            <svg viewBox="0 0 520 150" role="img" aria-label="Pipeline: readline input to lexer to parser producing an AST, to expander, to an executor that forks children, sets up pipes and redirections, runs builtins or execve, with signals handling the terminal state.">
+              <defs><marker id="cm" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="var(--accent)"/></marker></defs>
+              <g fill="none" stroke="var(--line-strong)"><rect x="6" y="20" width="78" height="40" rx="6"/><rect x="104" y="20" width="70" height="40" rx="6"/><rect x="194" y="20" width="78" height="40" rx="6"/><rect x="292" y="20" width="86" height="40" rx="6"/><rect x="398" y="10" width="116" height="60" rx="6"/><rect x="292" y="96" width="222" height="36" rx="6"/></g>
+              <g fill="var(--text)" font-family="Manrope, sans-serif" font-size="11" font-weight="600"><text x="18" y="38">readline</text><text x="120" y="38">lexer</text><text x="208" y="38">parser</text><text x="304" y="38">expander</text><text x="412" y="30">executor</text><text x="306" y="114">signals</text></g>
+              <g fill="var(--muted)" font-family="DM Mono, monospace" font-size="8"><text x="18" y="52">input</text><text x="116" y="52">tokens</text><text x="212" y="52">AST</text><text x="300" y="52">$vars · quotes</text><text x="412" y="46">fork · pipe · dup2</text><text x="412" y="60">builtin | execve</text><text x="366" y="114">SIGINT / SIGQUIT · terminal</text></g>
+              <g stroke="var(--accent)" stroke-width="1.4" marker-end="url(#cm)"><line x1="84" y1="40" x2="102" y2="40"/><line x1="174" y1="40" x2="192" y2="40"/><line x1="272" y1="40" x2="290" y2="40"/><line x1="378" y1="40" x2="396" y2="40"/><line x1="456" y1="70" x2="456" y2="94"/></g>
+            </svg>
+          </div>
+        </section>
+
+        <section class="docblock" id="impl">
+          <div class="docblock__h"><span class="docblock__n mono">04</span><h2 data-i18n="cs.s.impl">Implementation</h2></div>
+          <ul class="spec-list">
+            <li data-i18n="cs.i1">A hand-written lexer that tracks single- and double-quote state while splitting on operators.</li>
+            <li data-i18n="cs.i2">A recursive-descent parser that builds a small command/pipeline AST.</li>
+            <li data-i18n-html="cs.i3">Expansion of <strong>$VAR</strong> and <strong>$?</strong> with correct quote rules, as a separate pass.</li>
+            <li data-i18n-html="cs.i4">An executor that sets up pipes with <strong>dup2</strong>, forks per command, and restores the terminal afterward.</li>
+            <li data-i18n-html="cs.i5">Built-ins (<strong>cd, export, unset, echo, pwd, env, exit</strong>) run in the parent when they must affect its state.</li>
+          </ul>
+        </section>
+
+        <section class="docblock" id="decisions">
+          <div class="docblock__h"><span class="docblock__n mono">05</span><h2 data-i18n="cs.s.dec">Technical decisions</h2></div>
+          <div class="decisions">
+            <div class="dec"><b data-i18n="cs.d1b">Separate expansion from parsing</b><span data-i18n="cs.d1s">Keeping quote-aware expansion as its own pass made edge cases (empty expansions, quotes inside words) tractable instead of tangled into the parser.</span></div>
+            <div class="dec"><b data-i18n="cs.d2b">Built-ins in-parent when stateful</b><span data-i18n="cs.d2s">cd/export/unset change the shell's own environment, so they run in the parent; the rest run in forked children.</span></div>
+            <div class="dec"><b data-i18n="cs.d3b">One signal global, reset per prompt</b><span data-i18n="cs.d3s">The single allowed global holds signal state; the handler stays tiny and the terminal is restored at each new prompt.</span></div>
+          </div>
+        </section>
+
+        <section class="docblock" id="challenges">
+          <div class="docblock__h"><span class="docblock__n mono">06</span><h2 data-i18n="cs.s.chal">Challenges</h2></div>
+          <p data-i18n-html="cs.chal.p">The hardest parts were <strong>heredocs</strong> (reading until a delimiter while still expanding, and cleaning up on interrupt) and <strong>signal behaviour</strong> — matching Bash's handling of Ctrl-C at the prompt versus during a running child, without leaving the terminal in a broken state.</p>
+        </section>
+
+        <section class="docblock" id="outcome">
+          <div class="docblock__h"><span class="docblock__n mono">07</span><h2 data-i18n="cs.s.out">Outcome &amp; repository</h2></div>
+          <p class="outcome" data-i18n="cs.out.p">A Valgrind-clean shell handling pipelines, redirections, heredocs, expansion, built-ins and interactive signals for the required subset — and the project that made process control concrete for me.</p>
+          <div style="margin-top:1.4rem">
+            <a class="btn btn--primary magnetic" href="https://github.com/On-Off-Grid/PORTFOLIO/tree/main/From_scratch/minishell" target="_blank" rel="noopener noreferrer" data-cursor="hide">
+              <span data-i18n="cs.repo">View repository</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__name">Souhail Ouichou</p>
+        <p class="mono muted" data-i18n="footer.tagline">Systems &amp; security · Salé, Morocco</p>
+      </div>
+      <div class="footer__right">
+        <a class="footer__link" href="index.html#work"><span data-i18n="cs.back">Selected work</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

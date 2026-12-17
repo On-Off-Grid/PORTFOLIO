@@ -75,7 +75,7 @@ Below is an overview of the core projects contained in this repository, grouped 
 | **[readmes/](From_scratch/readmes/)** | Detailed technical documentations and executive summaries for each project. |
 | **[git_workflow.md](git_workflow.md)** | Engineering guide covering feature-branch Git workflows and Pull Request standards. |
 | **[ROADMAP_2026.md](ROADMAP_2026.md)** | Strategic learning roadmap and skill progression outline. |
-| **[Patterns-in-code-and-culture](From_scratch/Patterns-in-code-and-culture/)** | A personal blog and engineering notebook spanning both code *and* culture — systems, networking, agriculture/AI and philosophy. |
+| **[Patterns-in-code-and-culture](From_scratch/Patterns-in-code-and-culture/)** | A personal research journal and engineering notebook — machine internals, reverse engineering & security, embedded/connected systems, and the culture around technology. |
 
 ---
 
