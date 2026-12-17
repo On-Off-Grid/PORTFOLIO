@@ -85,6 +85,9 @@
       "aria.cpps": "View CPPS on GitHub",
       "aria.igran": "View IgranSense MVP on GitHub",
       "linkedin.aria": "View Souhail Ouichou's LinkedIn profile",
+      "card.readCase": "Read the case study",
+      "research.detail": "Experiment detail →",
+      "aria.csMinishell": "Read the minishell case study",
       "work.minishell.desc": "A POSIX command interpreter: tokenization, expansion, pipelines, redirections, heredocs and interactive signal handling modeled on Bash.",
       "work.minishell.ev": `<b>Owned:</b> lexer, expansion, process execution and signal-state handling.`,
       "work.myirc.desc": "A multi-client IRC server in C++98 around non-blocking sockets and a single poll() loop, with per-client buffering, command dispatch and channels.",
@@ -227,6 +230,9 @@
       "aria.cpps": "Voir CPPS sur GitHub",
       "aria.igran": "Voir IgranSense MVP sur GitHub",
       "linkedin.aria": "Voir le profil LinkedIn de Souhail Ouichou",
+      "card.readCase": "Lire l'étude de cas",
+      "research.detail": "Détail de l'expérience →",
+      "aria.csMinishell": "Lire l'étude de cas minishell",
       "work.minishell.desc": "Un interpréteur de commandes POSIX : tokenisation, expansion, pipelines, redirections, heredocs et gestion interactive des signaux inspirée de Bash.",
       "work.minishell.ev": `<b>Réalisé :</b> lexer, expansion, exécution des processus et gestion de l'état des signaux.`,
       "work.myirc.desc": "Un serveur IRC multi-clients en C++98 autour de sockets non bloquantes et d'une seule boucle poll(), avec tampons par client, dispatch des commandes et canaux.",
@@ -296,7 +302,67 @@
       "blog.title": "Patterns in Code and Culture — blog",
       "blog.aria": "Blog — Patterns in Code and Culture",
       "doc.title": "Souhail Ouichou — Développeur orienté systèmes",
-      "doc.desc": "Portfolio de Souhail Ouichou, développeur orienté systèmes basé au Maroc, explorant la programmation bas niveau, le C et l'assembleur, la rétro-ingénierie et les frontières de sécurité entre logiciel et matériel."
+      "doc.desc": "Portfolio de Souhail Ouichou, développeur orienté systèmes basé au Maroc, explorant la programmation bas niveau, le C et l'assembleur, la rétro-ingénierie et les frontières de sécurité entre logiciel et matériel.",
+
+      "csdoc.title": "minishell — étude de cas — Souhail Ouichou",
+      "csdoc.desc": "Étude de cas : minishell, un interpréteur de commandes POSIX en C — problème, contraintes, architecture, implémentation, décisions, défis et résultat.",
+      "cs.back": "Travaux choisis",
+      "cs.role": "Solo · 2024",
+      "cs.flags": "C99 · Valgrind-propre",
+      "cs.lead": "Un interpréteur de commandes de style POSIX écrit en C — le projet où j'ai dû, pour la première fois, tenir tout un système en tête à la fois : l'analyse syntaxique, le contrôle des processus et l'état exact du terminal.",
+      "cs.onpage": "Sur cette page",
+      "cs.s.problem": "Problème",
+      "cs.s.constraints": "Contraintes",
+      "cs.s.arch": "Architecture",
+      "cs.s.impl": "Implémentation",
+      "cs.s.dec": "Décisions techniques",
+      "cs.s.chal": "Défis",
+      "cs.s.out": "Résultat & dépôt",
+      "cs.problem.p": "Construire un shell fonctionnel qui se comporte comme Bash pour les cas courants : exécuter les commandes trouvées dans le <strong>PATH</strong>, les chaîner avec des pipes, rediriger l'entrée et la sortie, étendre les variables et rester réactif aux signaux — le tout sans fuite mémoire ni mauvaise gestion du terminal.",
+      "cs.c1": "C99 avec un ensemble restreint de fonctions libc autorisées.",
+      "cs.c2": "Valgrind-propre : aucune fuite, y compris sur les chemins d'erreur.",
+      "cs.c3": "Une seule variable globale, réservée à la gestion des signaux.",
+      "cs.c4": "Comportement vérifié par rapport à Bash pour le sous-ensemble requis.",
+      "cs.arch.p": "L'entrée traverse un pipeline clair, afin que chaque étape puisse être testée isolément avant que l'exécuteur ne lance quoi que ce soit.",
+      "cs.i1": "Un lexer écrit à la main qui suit l'état des guillemets simples et doubles tout en découpant sur les opérateurs.",
+      "cs.i2": "Un parseur par descente récursive qui construit un petit AST de commandes/pipelines.",
+      "cs.i3": "Expansion de <strong>$VAR</strong> et <strong>$?</strong> avec les bonnes règles de guillemets, en passe séparée.",
+      "cs.i4": "Un exécuteur qui met en place les pipes avec <strong>dup2</strong>, fork par commande, puis restaure le terminal.",
+      "cs.i5": "Les commandes intégrées (<strong>cd, export, unset, echo, pwd, env, exit</strong>) s'exécutent dans le parent quand elles doivent affecter son état.",
+      "cs.d1b": "Séparer l'expansion de l'analyse",
+      "cs.d1s": "Garder l'expansion sensible aux guillemets en passe à part a rendu les cas limites (expansions vides, guillemets dans les mots) traitables au lieu de les emmêler dans le parseur.",
+      "cs.d2b": "Intégrées dans le parent quand elles ont un état",
+      "cs.d2s": "cd/export/unset modifient l'environnement du shell lui-même : elles tournent dans le parent ; le reste dans des enfants forkés.",
+      "cs.d3b": "Une globale de signal, réinitialisée à chaque invite",
+      "cs.d3s": "La seule globale autorisée porte l'état des signaux ; le gestionnaire reste minuscule et le terminal est restauré à chaque nouvelle invite.",
+      "cs.chal.p": "Les parties les plus dures furent les <strong>heredocs</strong> (lire jusqu'à un délimiteur tout en faisant l'expansion, et nettoyer en cas d'interruption) et le <strong>comportement des signaux</strong> — reproduire la gestion par Bash de Ctrl-C à l'invite par rapport à pendant l'exécution d'un enfant, sans laisser le terminal dans un état cassé.",
+      "cs.out.p": "Un shell Valgrind-propre gérant pipelines, redirections, heredocs, expansion, commandes intégrées et signaux interactifs pour le sous-ensemble requis — et le projet qui a rendu le contrôle des processus concret pour moi.",
+      "cs.repo": "Voir le dépôt",
+
+      "rxdoc.title": "x86-64 & rétro-ingénierie — recherche — Souhail Ouichou",
+      "rxdoc.desc": "Journal de recherche (en cours) : assembleur x86-64 et rétro-ingénierie — ce que j'étudie, comment, et ce que j'ai appris jusqu'ici. Étude et labos uniquement.",
+      "rx.back": "Recherche & expérimentations",
+      "rx.status": "● En cours · étude & labos",
+      "rx.started": "Démarré en 2026",
+      "rx.title": "x86-64 & rétro-ingénierie",
+      "rx.lead": "Un parcours d'apprentissage, pas un projet terminé. Cette page est un journal vivant de ce que j'étudie et comment — volontairement sans résultats ni affirmations que je ne peux pas encore étayer.",
+      "rx.notice": "<b>Statut : en cours.</b> Rien ici n'est présenté comme un résultat abouti. Tout le travail porte sur du code que je possède ou suis explicitement autorisé à tester.",
+      "rx.s.what": "Ce que j'explore",
+      "rx.s.why": "Pourquoi",
+      "rx.s.approach": "Approche actuelle",
+      "rx.s.learned": "Appris jusqu'ici",
+      "rx.s.tools": "Outils",
+      "rx.s.scope": "Cadre & éthique",
+      "rx.what.p": "La frontière entre le C et l'assembleur x86-64, et comment relire un binaire compilé en un modèle mental : conventions d'appel, cadre de pile, disposition des données par le compilateur, et ce que l'analyse statique et dynamique peut récupérer.",
+      "rx.why.p": "Tout ce qui est au-dessus de cette couche — shells, serveurs, conteneurs — finit par y aboutir. Comprendre la machine directement est la base du travail en sécurité et en embarqué que je vise.",
+      "rx.a1": "Avancer dans <strong>Heavy Wizardry 101</strong> dans un bac à sable isolé.",
+      "rx.a2": "Compiler de petits programmes C et lire l'assembleur produit en regard du source.",
+      "rx.a3": "Avancer pas à pas dans un débogueur pour voir la pile et les registres changer.",
+      "rx.learned.p": "Des notes, pas des conclusions : comment les arguments passent par les registres avant la pile sous l'ABI System V ; pourquoi le pointeur de cadre est optionnel ; et combien de structure un désassembleur peut reconstruire d'un binaire non dépouillé par rapport à un binaire dépouillé.",
+      "rx.t1": "<strong>gdb</strong> — analyse dynamique, pas à pas, inspection mémoire.",
+      "rx.t2": "<strong>objdump / readelf</strong> — désassemblage et disposition ELF.",
+      "rx.t3": "<strong>Ghidra</strong> — analyse statique et décompilation pour les plus gros binaires.",
+      "rx.scope.p": "Étude et labos uniquement, sur des binaires que je possède ou suis autorisé à analyser. Le but est de comprendre les systèmes en profondeur — la même compréhension dont ont besoin les défenseurs et les concepteurs d'appareils sécurisés."
     }
   };
 
@@ -355,9 +421,13 @@
       if (d[el.dataset.i18nTitle] != null) el.setAttribute("title", d[el.dataset.i18nTitle]);
     }
 
-    if (d["doc.title"]) document.title = d["doc.title"];
+    /* Per-page document title/description: <html data-doc="…"> picks the key
+       prefix (default "doc"); sub-pages set e.g. data-doc="csdoc". When a key is
+       absent for the active language, the page's own <title>/<meta> is kept. */
+    var dk = document.documentElement.getAttribute("data-doc") || "doc";
+    if (d[dk + ".title"]) document.title = d[dk + ".title"];
     var meta = document.querySelector('meta[name="description"]');
-    if (meta && d["doc.desc"]) meta.setAttribute("content", d["doc.desc"]);
+    if (meta && d[dk + ".desc"]) meta.setAttribute("content", d[dk + ".desc"]);
 
     /* Language toggle: show the language the click will switch TO */
     var btn = document.getElementById("langToggle");
